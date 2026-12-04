@@ -1,9 +1,6 @@
 # Bayesian Predictive Models
 
-The goal of this project was to develop a Bayesian model to predict receiving yards of NFL wide receivers in their next game, given any pre-game data available. The [full paper I wrote can be found here](https://wil-maltby.github.io/project-1.html). The purpose of this repository is to share the code used to produce the results in the paper as well as other bayesian models I explored while performing the analysis. 
-
-
-
+The goal of this project was to develop a Bayesian model to predict receiving yards of NFL wide receivers in their next game, given any pre-game data available. The purpose of this repository is to share the code used to produce the results in the paper as well as other bayesian models I explored while performing the analysis. 
 
 # Introduction
 
@@ -32,7 +29,7 @@ The majority of the potential model features are n-game averages, all prior to t
 <img class="analysis-chart" src="assets/feat5.png" alt="Features">
 <div class="analysis-copy" markdown="1">
 
-Scatter-plots of every feature against receiving yards are included in the appendix, but we will focus on the few that stand out here. Receptions, targets, and receiving yards are all going to be highly correlated with each other because yards are a function of receptions which are a function of targets. All exhibit a clear positive relationship to future receiving yards, but no single one stands out. The correlation between receiving yards and the feature are slightly higher for all three in the 6-game average (shown below) than the 2 or 4-game average.
+Scatter-plots of every feature against receiving yards were reviewed, but we will focus on the few that stand out here. Receptions, targets, and receiving yards are all going to be highly correlated with each other because yards are a function of receptions which are a function of targets. All exhibit a clear positive relationship to future receiving yards, but no single one stands out. The correlation between receiving yards and the feature are slightly higher for all three in the 6-game average (shown below) than the 2 or 4-game average.
 
 Air yards is the distance any thrown ball travels from the line of scrimmage to the receiver. Air yards, yards after catch (YAC), and receiving first downs all seem to tell a similar story to the above three features (correlation, n-game average difference, etc.). Two things stand out. One is that the 6-game average seems to correlate to higher future performance than the other n-game averages. Second, most of the observations that would be considered very high for a 6-game average led to lower receiving yards in the future. This is a clear indicator of mean reversion, and something that a linear model will not be able to pick up.
 
@@ -61,7 +58,7 @@ I use a weakly informative normal prior for my coefficients. I use a Gamma prior
 
 The mean value of the response Gamma distribution μ is equal to α/β (β being the rate parameter of the response distribution, not a coefficient), so rearranging the values gives β = α/μ. This is how I arrived at the final parameters above for the response distribution.
 
-I run the model and get summary statistics. I include the full table in the appendix but cover select coefficients here. There were no issues with convergence which is shown by the effective sample size (ESS>100) and r̂ values (<1.01). I'm using a 90% HDI because I repeatedly found that all variables would include 0 in their 95% HDI. The less conservative 90% HDI quickly revealed which coefficients had the most impact compared to others. Some of those that did were a bit surprising. 
+I run the model and get summary statistics. I only present select coefficients here. There were no issues with convergence which is shown by the effective sample size (ESS>100) and r̂ values (<1.01). I'm using a 90% HDI because I repeatedly found that all variables would include 0 in their 95% HDI. The less conservative 90% HDI quickly revealed which coefficients had the most impact compared to others. Some of those that did were a bit surprising. 
 
 <img class="full-width" src="assets/table1.png" alt="Model summary table">
 
@@ -111,8 +108,3 @@ Finally, with more time, I'd go after more data. Football is an incredibly compl
 - [NFL-Data-Py](https://pypi.org/project/nfl-data-py/). PyPI. Accessed 19 Apr. 2026.
 - [Historical NFL Game Odds](https://www.covers.com/sportsoddshistory/nfl-game-odds/). SportsOddsHistory.com, 25 Aug. 2021.
 - Servodidio, Dan. [NFL Week 4 Same Game Parlay Odds, Picks & Predictions (2024)](https://www.bettingpros.com/articles/nfl-week-4-same-game-parlay-odds-picks-predictions-2024/). BettingPros, 27 Sept. 2024.
-
-## Links
-
-- [GitHub Repository](#)
-- [Appendix](./appendix-1.html)
